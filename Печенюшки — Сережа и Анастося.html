@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Печенюшки — Сережа и Анастося</title>
+<meta name="claude:search" content="Милая игра с палочкой Pocky: два чиби-персонажа едят шоколадную палочку с двух концов, сыплются крошки, над ними всплывают реплики. Розовый пушистый фон с красной лентой. Тапай по персонажам, чтобы они кусали быстрее. Похожа на видео про кошек с печеньем.">
+<style>
+:root{--ink:#7a2a47;--bg:#f6b3c6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ffe8ef;--bg:#e58fab}}
+:root[data-theme="dark"]{--ink:#ffe8ef;--bg:#e58fab}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);display:flex;justify-content:center;overflow-x:hidden;position:relative}
+#fur{position:fixed;inset:0;background:linear-gradient(#f9c6d4,#f3a2bb);overflow:hidden;z-index:0}
+#fur i{position:absolute;border-radius:50%;background:#fff;filter:blur(3px)}
+#app{position:relative;z-index:1;width:100%;max-width:440px;padding:14px 10px 24px;display:flex;flex-direction:column;align-items:center}
+#stage{position:relative;width:100%;aspect-ratio:360/400;touch-action:manipulation}
+#sv,#cv{position:absolute;inset:0;width:100%;height:100%}
+#cv{pointer-events:none}
+.st{position:absolute;display:flex;flex-direction:column;gap:5px;pointer-events:none;bottom:42%;width:44%}
+#bl{left:7%;align-items:flex-start}#br{right:7%;align-items:flex-end}
+.bub{background:#fff;color:#3b2430;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:500;line-height:1.2;box-shadow:0 1px 4px #c0507022;position:relative;max-width:100%}
+.bub:last-child{animation:pop .3s}
+.bub:last-child::after{content:"";position:absolute;bottom:-9px;width:7px;height:7px;border-radius:50%;background:#fff;left:22px}
+#br .bub:last-child::after{left:auto;right:22px}
+#sc{margin-top:6px;font-weight:800;font-size:16px;text-align:center}
+#hint{margin-top:6px;font-size:13px;opacity:.85;text-align:center}
+#res{position:relative;margin-top:10px;background:#fffffff0;color:#3b2430;border-radius:20px;padding:16px 22px;text-align:center;box-shadow:0 6px 24px #c0507055;display:none;z-index:3;min-width:220px}
+#res b{display:block;font-size:20px;margin-bottom:4px}
+#res button{margin-top:10px;border:0;border-radius:14px;padding:10px 22px;background:#e8334f;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.fl{position:absolute;font-size:22px;pointer-events:none;animation:fl 1s ease-out forwards;transform:translate(-50%,-50%)}
+.bob{animation:bob 2.2s ease-in-out infinite}
+.hop{animation:hop .45s ease-out 4}
+.chew{animation:chew .3s infinite alternate;transform-box:fill-box;transform-origin:center}
+.bl{animation:bl 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes hop{40%{transform:translateY(-14px)}}
+@keyframes chew{to{transform:scaleY(.4)}}
+@keyframes bl{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fl{to{transform:translate(-50%,-90px);opacity:0}}
+</style></head><body>
+<div id="fur"></div>
+<div id="app">
+ <div id="stage">
+  <svg id="sv" viewBox="0 0 360 400">
+   <defs>
+    <linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e3b25"/><stop offset="1" stop-color="#3b2014"/></linearGradient>
+    <linearGradient id="gbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d08e"/><stop offset="1" stop-color="#d9ae62"/></linearGradient>
+    <pattern id="dots" width="12" height="11" patternUnits="userSpaceOnUse"><circle cx="6" cy="5.5" r="1.7" fill="#fff"/></pattern>
+    <linearGradient id="gcard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#ff9eb5"/></linearGradient>
+    <clipPath id="cc"><rect x="8" y="8" width="66" height="66" rx="3"/></clipPath>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#b0406a" flood-opacity=".25"/></filter>
+   </defs>
+   <rect x="20" y="76" width="320" height="298" fill="#ffe3ea" filter="url(#sh)"/>
+   <rect x="20" y="330" width="320" height="44" fill="#f7cbd7"/><rect x="20" y="330" width="320" height="3" fill="#000" opacity=".05"/>
+   <rect x="20" y="66" width="320" height="13" fill="#e8334f"/><path d="M60 72.5H336" stroke="#fff" stroke-width="1.6" stroke-dasharray="6 4" fill="none"/>
+   <g id="bow"><path d="M50 76L40 98L52 94L58 104Z" fill="#c4122f"/><path d="M62 76L74 98L62 94L56 104Z" fill="#c4122f"/><path d="M56 74C34 58 28 82 52 80Z" fill="#e8334f"/><path d="M56 74C78 58 84 82 60 80Z" fill="#e8334f"/><circle cx="56" cy="76" r="6" fill="#d11a3a"/></g>
+   <g transform="rotate(-9 40 40)" filter="url(#sh)"><rect x="4" y="4" width="74" height="74" rx="4" fill="#fff"/><rect x="8" y="8" width="66" height="66" rx="3" fill="url(#gcard)"/>
+    <g clip-path="url(#cc)"><g id="mb" transform="translate(27,46) scale(.42)"></g><g id="mg" transform="translate(56,44) scale(.42)"></g></g>
+    <text x="60" y="24" font-size="13" fill="#fff3a0">✦</text><text x="14" y="26" font-size="9" fill="#fff3a0">✦</text></g>
+   <ellipse id="shl" cx="60" cy="346" rx="30" ry="5" fill="#c0507a" opacity=".18"/><ellipse id="shr" cx="300" cy="346" rx="30" ry="5" fill="#c0507a" opacity=".18"/>
+   <rect id="s1" x="61" y="280" width="0" height="11" rx="2.5" fill="url(#gch)"/>
+   <rect id="s2" x="61" y="280" width="0" height="11" rx="2.5" fill="url(#dots)"/>
+   <rect id="s3" x="61" y="280" width="0" height="11" rx="2.5" fill="url(#gbs)"/>
+   <g id="cl"><g id="fl" class="bob"></g></g>
+   <g id="cr"><g id="fr" class="bob"></g></g>
+  </svg>
+  <canvas id="cv"></canvas>
+  <div class="st" id="bl"></div><div class="st" id="br"></div>
+ </div>
+ <div id="sc"></div>
+<div id="res"><b id="rt"></b><span id="rs"></span><br><button id="again">Ещё палочку 🍫</button></div>
+ <div id="hint">Тапай по Сереже и Анастосе — они начнут кусать быстрее!</div>
+</div>
+<script>
+const SK='#fde7dc',HR='#dd7a31',HL='#ee9248';
+const st=(w,d)=>`stroke="#3b2a22" stroke-width="${w}" fill="none" stroke-linecap="round" ${d||''}`;
+function braid(x){let o=`<g transform="translate(${x},0)">`;for(let i=0;i<4;i++)o+=`<ellipse cx="0" cy="${54+i*13}" rx="8" ry="8" fill="${i%2?HR:HL}"/>`;return o+`<rect x="-6" y="48" width="12" height="5" rx="2" fill="#222"/></g>`}
+function girl(f){
+ const eyes=f.e=='open'?`<g class="bl"><ellipse cx="-17" cy="6" rx="8.5" ry="10.5" fill="#86ad8c"/><ellipse cx="17" cy="6" rx="8.5" ry="10.5" fill="#86ad8c"/><circle cx="-17" cy="7" r="5" fill="#27352b"/><circle cx="17" cy="7" r="5" fill="#27352b"/><circle cx="-14.5" cy="3" r="2.6" fill="#fff"/><circle cx="19.5" cy="3" r="2.6" fill="#fff"/></g>`
+  :f.e=='happy'?`<path d="M-26 10Q-17 -3 -8 10M8 10Q17 -3 26 10" ${st(3)}/>`:`<path d="M-26 6Q-17 15 -8 6M8 6Q17 15 26 6" ${st(3)}/>`;
+ const M={smile:`<path d="M-8 26Q0 34 8 26" stroke="#b5565f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,open:`<ellipse cx="0" cy="29" rx="6" ry="7" fill="#c24f63"/>`,sad:`<path d="M-7 32Q0 24 7 32" stroke="#b5565f" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,o:`<ellipse cx="0" cy="29" rx="3" ry="4" fill="#c24f63"/>`,chew:`<ellipse class="chew" cx="0" cy="28" rx="6" ry="5" fill="#c24f63"/>`}[f.m];
+ const bl=f.b?.75:.35;
+ return `<circle cx="0" cy="-2" r="54" fill="${HR}"/>
+ <rect x="-14" y="100" width="12" height="22" rx="5" fill="#3a3040"/><rect x="2" y="100" width="12" height="22" rx="5" fill="#3a3040"/>
+ <ellipse cx="-34" cy="72" rx="10" ry="26" fill="#7a2e72" transform="rotate(12 -34 72)"/><ellipse cx="34" cy="72" rx="10" ry="26" fill="#7a2e72" transform="rotate(-12 34 72)"/>
+ <path d="M-30 46Q0 40 30 46L34 104Q0 112 -34 104Z" fill="#6b2a64"/>
+ <path d="M-14 46L0 66L14 46Z" fill="${SK}"/><path d="M-12 47Q0 56 12 47" ${st(1.5).replace('#3b2a22','#cfd3e6')}/><path d="M0 52V74M-5 61H5" ${st(2.5).replace('#3b2a22','#aab')}/>
+ <ellipse cx="-34" cy="96" rx="9" ry="8" fill="${SK}"/><ellipse cx="34" cy="96" rx="9" ry="8" fill="${SK}"/>
+ ${braid(-27)}${braid(27)}
+ <circle cx="0" cy="0" r="47" fill="${SK}"/>
+ <path d="M-50 4Q-56 -56 0 -56Q56 -56 50 4Q42 -22 24 -30L8 -14L0 -30L-8 -14L-24 -30Q-42 -22 -50 4Z" fill="${HL}"/>
+ ${eyes}<ellipse cx="-29" cy="22" rx="8" ry="5" fill="#ff8aa0" opacity="${bl}"/><ellipse cx="29" cy="22" rx="8" ry="5" fill="#ff8aa0" opacity="${bl}"/>${M}`}
+
+function boy(f){const pj=f.pj,B=pj?'#8fb8e8':'#1c1c21',A=pj?'#a9c9f0':'#25252b';
+ let g=girl(f).replace(/<g transform="translate\(-?27,0\)">.*?<\/g>/g,'').replace(/<path[^>]*stroke="(#cfd3e6|#aab)"[^>]*\/>/g,'').replaceAll('#dd7a31','#4e3d2f').replaceAll('#ee9248','#6b5440').replaceAll('#86ad8c','#8fa6b5').replaceAll('#6b2a64',B).replaceAll('#7a2e72',A).replaceAll('#3a3040',pj?'#8fb8e8':'#2b2b36');
+ g=g.replace('<circle cx="0" cy="-2" r="54"','<path d="M-52 -8L-62 -38L-40 -48L-30 -64L-10 -56L10 -68L30 -56L52 -50L58 -18Z" fill="#4e3d2f"/><circle cx="0" cy="-2" r="54"');
+ g=g.replace('<path d="M-14 46L0 66L14 46Z" fill="#fde7dc"/>',pj?'<path d="M-14 46L0 66L14 46Z" fill="#fde7dc"/><text x="-14" y="90" font-size="12">⭐</text><text x="8" y="102" font-size="10">🌙</text>':'<path d="M-16 44L0 72L16 44Z" fill="#7dc242"/><path d="M-9 44L0 58L9 44Z" fill="#fde7dc"/><path d="M0 70V110" stroke="#999" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="-16" cy="92" r="6.5" fill="#e0533d"/><circle cx="-18" cy="91" r="1.6" fill="#1c1c21"/><circle cx="-14" cy="91" r="1.6" fill="#1c1c21"/><path d="M14 80a9 9 0 0 1 14 0M14 87a9 9 0 0 1 14 0M21 76V92" stroke="#e0533d" fill="none" stroke-width="1.2"/>');
+ return g.replace('<circle cx="0" cy="0" r="47"','<circle cx="-47" cy="8" r="7" fill="#fde7dc"/><circle cx="47" cy="8" r="7" fill="#fde7dc"/><circle cx="48" cy="10" r="3" fill="#111"/><circle cx="0" cy="0" r="47"')}
+
+const $=id=>document.getElementById(id);
+const NS=30,SEG=238/NS,X0=61,CHOC=21,REST=5,CY=268,FLOOR=350;
+const LM=[[0,'ням ням'],[.15,'как вкусно'],[.5,'чёрт, она сейчас всё съест'],[.75,'и меня!!']];
+const RM=[[0,'Нямф нямф'],[.15,'оч вкусненько'],[.55,'щас ещё и последний кусочек съем!'],[.8,'ой, а он быстрый!']];
+const IDLE={e:'open',m:'smile',b:0},CHEW={e:'happy',m:'chew',b:1},JOY={e:'happy',m:'smile',b:1};
+let L,R,gs,cxL,cxR,li,ri,msgL,msgR,parts=[],settled=[],gone=false,timers=[],autoT;
+const cv=$('cv'),cx=cv.getContext('2d');
+function size(){const r=$('stage').getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(r.width/360*d,0,0,r.width/360*d,0,0)}
+addEventListener('resize',size);size();
+function face(side,f){$(side=='l'?'fl':'fr').innerHTML=(side=='l'?boy:girl)(f)}
+function bubbles(){$('bl').innerHTML=msgL.slice(-4).map((t,i,a)=>`<div class="bub" style="opacity:${.4+.6*(i+1)/a.length}">${t}</div>`).join('');$('br').innerHTML=msgR.slice(-4).map((t,i,a)=>`<div class="bub" style="opacity:${.4+.6*(i+1)/a.length}">${t}</div>`).join('')}
+function reset(){timers.forEach(clearTimeout);timers=[];L=0;R=0;gs='play';gone=false;cxL=50;cxR=310;li=1;ri=1;msgL=[LM[0][1]];msgR=[RM[0][1]];settled=[];parts=[];
+ face('l',IDLE);face('r',IDLE);$('fl').classList.remove('hop');$('fr').classList.remove('hop');$('res').style.display='none';bubbles();score()}
+function score(){$('sc').textContent=`Сережа ${L} 🍫 ${R} Анастося`}
+function emit(x,y,n,cols){for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*110,vy:-20-Math.random()*90,s:1.6+Math.random()*2.6,c:cols[Math.random()*cols.length|0],t:0,r:Math.random()*6})}
+function confetti(){const cs=['#ff4d6d','#ffd23f','#7bd88f','#6ec3ff','#ffffff'];for(let i=0;i<60;i++)parts.push({x:60+Math.random()*240,y:-10-Math.random()*60,vx:(Math.random()-.5)*40,vy:20+Math.random()*50,s:3+Math.random()*3,c:cs[i%5],t:0,r:Math.random()*6,k:1})}
+function bite(s,fromTap){if(gs!=='play')return;const total=NS-REST;if(L+R>=total)return;
+ let i;if(s=='l'){i=L;L++}else{R++;i=NS-R}
+ const x=X0+(s=='l'?L:NS-R)*SEG;emit(x,286,10,i<CHOC?['#4a2a1c','#3a2014','#7a4a30','#ffffff']:['#e8c783','#d9b268']);
+ face(s,CHEW);timers.push(setTimeout(()=>{if(gs==='play')face(s,IDLE)},380));
+ const pr=(L+R)/total;
+ while(li<LM.length&&pr>=LM[li][0]){msgL.push(LM[li++][1])}
+ while(ri<RM.length&&pr>=RM[ri][0]){msgR.push(RM[ri++][1])}
+ bubbles();score();
+ if(fromTap){const sp=document.createElement('span');sp.className='fl';sp.textContent=['✨','🍫','😋'][Math.random()*3|0];const r=$('stage').getBoundingClientRect();sp.style.left=((s=='l'?cxL:cxR)/360*100)+'%';sp.style.top='62%';$('stage').appendChild(sp);setTimeout(()=>sp.remove(),1000)}
+ if(L+R>=total)finish()}
+function finish(){gs='done';clearInterval(autoT);
+ timers.push(setTimeout(()=>{gone=true;emit(180,286,36,['#4a2a1c','#e8c783','#7a4a30','#ffffff']);confetti();face('l',JOY);face('r',JOY);$('fl').classList.add('hop');$('fr').classList.add('hop');
+  const t=L>R?'Сережа съел больше! 🏆':R>L?'Анастося съела больше! 🏆':'Ничья! 🤝';$('rt').textContent=t;$('rs').textContent=`${L} : ${R} — палочки больше нет 🍫`;$('res').style.display='block'},650))}
+function start(){clearInterval(autoT);reset();autoT=setInterval(()=>bite(Math.random()<.5?'l':'r'),750)}
+$('again').onclick=start;
+$('stage').addEventListener('pointerdown',e=>{const r=$('stage').getBoundingClientRect();bite((e.clientX-r.left)<r.width/2?'l':'r',1)});
+let pt=performance.now();
+function frame(t){const dt=Math.min((t-pt)/1000,.05);pt=t;
+ const k=Math.min(1,dt*12);cxL+=((50+L*SEG)-cxL)*k;cxR+=((310-R*SEG)-cxR)*k;
+ $('cl').setAttribute('transform',`translate(${cxL},${CY}) rotate(7) scale(.62)`);$('cr').setAttribute('transform',`translate(${cxR},${CY}) rotate(-7) scale(.62)`);
+ $('shl').setAttribute('cx',cxL);$('shr').setAttribute('cx',cxR);
+ const a=gone?0:X0+L*SEG,b=gone?0:X0+(NS-R)*SEG,c1=Math.max(a,X0),c2=Math.min(b,X0+CHOC*SEG),b1=Math.max(a,X0+CHOC*SEG);
+ const w1=Math.max(0,c2-c1),w2=Math.max(0,b-b1);
+ [$('s1'),$('s2')].forEach(r=>{r.setAttribute('x',c1);r.setAttribute('width',w1)});$('s3').setAttribute('x',b1);$('s3').setAttribute('width',w2);
+ cx.clearRect(0,0,360,400);
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;p.vy+=(p.k?10:420)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(!p.k&&p.y>=FLOOR-4+(p.r%1)*10){settled.push({x:p.x,y:FLOOR-6+(p.r%1)*14,c:p.c,s:p.s});if(settled.length>260)settled.shift();parts.splice(i,1);continue}
+  if(p.y>410){parts.splice(i,1);continue}
+  cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r+p.t*6);cx.fillRect(-p.s/2,-p.s/2,p.s,p.k?p.s*1.6:p.s);cx.restore()}
+ settled.forEach(s=>{cx.fillStyle=s.c;cx.fillRect(s.x,s.y,s.s,s.s*.8)});
+ requestAnimationFrame(frame)}
+// фон-«мех»
+(function(){const f=$('fur');for(let i=0;i<110;i++){const e=document.createElement('i'),w=8+Math.random()*34;e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${w}px;height:${w*(.6+Math.random()*.7)}px;opacity:${.25+Math.random()*.55}`;f.appendChild(e)}})();
+// мини-карточка в углу
+$('mb').innerHTML=boy(JOY);$('mg').innerHTML=girl(JOY);
+start();requestAnimationFrame(frame);
+</script></body></html>
